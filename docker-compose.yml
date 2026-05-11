@@ -1,0 +1,12 @@
+services:
+  sentinelai:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      SECRET_KEY: "change-me-in-production"
+      DATABASE_URL: "sqlite:////app/backend/app.db"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./models/saved:/app/models/saved
+      - ./datasets:/app/datasets

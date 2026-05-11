@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}SentinelAI | News Claim Review{% endblock %}
+{% block body %}
+<main class="min-h-screen overflow-hidden">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
+    <a class="flex items-center gap-3" href="/">
+      <span class="grid h-10 w-10 place-items-center rounded-lg border border-neon/40 bg-neon/15 text-neon">S</span>
+      <span class="text-lg font-bold tracking-wide">SentinelAI</span>
+    </a>
+    <div class="flex items-center gap-3">
+      <a class="ghost-btn" href="{{ url_for('auth.login') }}">Login</a>
+      <a class="primary-btn" href="{{ url_for('auth.register') }}">Open Workspace</a>
+    </div>
+  </nav>
+
+  <section class="mx-auto grid min-h-[78vh] max-w-7xl items-center gap-12 px-6 pb-16 pt-10 lg:grid-cols-[1.05fr_.95fr]">
+    <div>
+      <p class="mb-5 inline-flex rounded-full border border-neon/30 bg-neon/10 px-4 py-2 text-sm font-semibold text-neon">News claim review with source evidence</p>
+      <h1 class="max-w-4xl text-5xl font-black leading-tight text-white md:text-7xl">SentinelAI</h1>
+      <p class="mt-5 max-w-2xl text-lg leading-8 text-slate-300">A Flask-based review desk for checking article text, related images, and recent trusted reports before classifying a claim as real, fake, or misleading.</p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a class="primary-btn" href="{{ url_for('auth.register') }}">Open Workspace</a>
+        <a class="ghost-btn" href="{{ url_for('auth.login') }}">Use Demo Admin</a>
+      </div>
+    </div>
+
+    <div class="glass-panel p-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <div>
+          <p class="text-sm text-slate-400">Review queue</p>
+          <h2 class="text-2xl font-bold">Evidence Snapshot</h2>
+        </div>
+        <span class="status-dot"></span>
+      </div>
+      <div class="grid gap-4 py-5 sm:grid-cols-3">
+        <div class="metric-tile"><span>Text</span><strong>Claim</strong></div>
+        <div class="metric-tile"><span>Media</span><strong>Image</strong></div>
+        <div class="metric-tile"><span>Sources</span><strong>Live</strong></div>
+      </div>
+      <div class="rounded-lg border border-white/10 bg-slate-950/60 p-4">
+        <canvas id="heroChart" height="190"></canvas>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

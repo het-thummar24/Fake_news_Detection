@@ -1,0 +1,51 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments and local tooling
+.venv/
+venv/
+env/
+.runtime/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Flask/runtime data
+instance/
+backend/app.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.log
+
+# User uploads
+uploads/**
+!uploads/
+!uploads/.gitkeep
+
+# Large model artifacts generated during training
+models/saved/**
+!models/saved/
+!models/saved/.gitkeep
+
+# Local datasets can be large or copyrighted; keep only placeholders/docs
+datasets/**
+!datasets/
+!datasets/README.md
+!datasets/**/
+!datasets/**/.gitkeep
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

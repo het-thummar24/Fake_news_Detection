@@ -1,0 +1,111 @@
+:root { color-scheme: dark; }
+body.light {
+  background: #eef3ff;
+  color: #101827;
+}
+body.light::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(145deg, #eef3ff, #f8fbff 45%, #e7fff7);
+}
+body.light > div.fixed.inset-0 { display: none; }
+.glass-panel {
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(15,23,42,.78), rgba(15,23,42,.42));
+  box-shadow: 0 24px 80px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter: blur(20px);
+}
+body.light .glass-panel,
+body.light .metric-card,
+body.light .metric-tile {
+  border-color: rgba(15,23,42,.12);
+  background: rgba(255,255,255,.78);
+  color: #101827;
+  box-shadow: 0 20px 60px rgba(15,23,42,.12);
+}
+body.light .metric-card strong,
+body.light .metric-tile strong,
+body.light h1,
+body.light h2,
+body.light h3 {
+  color: #101827;
+}
+.primary-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 44px; border-radius: 10px; padding: .75rem 1.15rem;
+  background: linear-gradient(135deg,#18f2b2,#6d5dfc 54%,#f7c948);
+  color: #07111f; font-weight: 800; box-shadow: 0 18px 50px rgba(24,242,178,.2);
+}
+.ghost-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 42px;
+  border-radius: 10px; border: 1px solid rgba(255,255,255,.14); padding: .7rem 1rem;
+  background: rgba(255,255,255,.06); color: #e2e8f0; font-weight: 700;
+}
+.form-label { display: block; font-size: .86rem; font-weight: 700; color: #cbd5e1; }
+.form-input {
+  width: 100%; border-radius: 10px; border: 1px solid rgba(255,255,255,.12);
+  background: rgba(2,6,23,.62); padding: .85rem 1rem; color: #f8fafc; outline: none;
+}
+body.light .form-input {
+  border-color: rgba(15,23,42,.16);
+  background: rgba(255,255,255,.82);
+  color: #101827;
+}
+.form-input:focus { border-color: rgba(24,242,178,.65); box-shadow: 0 0 0 4px rgba(24,242,178,.10); }
+.app-shell { display: flex; min-height: 100vh; }
+.mobile-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+  background: rgba(2,6,23,.84);
+  padding: .8rem 1rem;
+  backdrop-filter: blur(16px);
+}
+.mobile-nav a { color: #e2e8f0; }
+body.light .mobile-nav {
+  border-color: rgba(15,23,42,.12);
+  background: rgba(255,255,255,.84);
+}
+body.light .mobile-nav a { color: #101827; }
+.metric-card, .metric-tile {
+  border-radius: 14px; border: 1px solid rgba(255,255,255,.1);
+  background: rgba(15,23,42,.62); padding: 1rem;
+}
+.metric-card span, .metric-tile span { display: block; color: #94a3b8; font-size: .85rem; }
+.metric-card strong, .metric-tile strong { display: block; margin-top: .4rem; font-size: 1.75rem; color: #fff; }
+.nav-link {
+  display: block; border-radius: 10px; padding: .8rem 1rem; color: #cbd5e1;
+}
+.nav-link:hover { background: rgba(24,242,178,.1); color: #18f2b2; }
+.data-table { width: 100%; min-width: 720px; border-collapse: collapse; }
+.data-table th { color: #94a3b8; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; text-align: left; }
+.data-table th, .data-table td { border-bottom: 1px solid rgba(255,255,255,.08); padding: .9rem; vertical-align: top; }
+.badge {
+  display: inline-flex; border-radius: 999px; border: 1px solid rgba(24,242,178,.3);
+  background: rgba(24,242,178,.1); padding: .25rem .6rem; color: #b7ffeb; font-weight: 800; font-size: .75rem;
+}
+.status-dot {
+  width: 14px; height: 14px; border-radius: 999px; background: #18f2b2;
+  box-shadow: 0 0 0 8px rgba(24,242,178,.12), 0 0 26px rgba(24,242,178,.7);
+}
+.scan-loader {
+  height: 6px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,.08);
+}
+.scan-loader::after {
+  content: ""; display: block; height: 100%; width: 42%;
+  background: linear-gradient(90deg,#18f2b2,#7c3aed,#f7c948);
+  animation: sweep 1s infinite ease-in-out;
+}
+@keyframes sweep { 0% { transform: translateX(-120%); } 100% { transform: translateX(260%); } }
+@media (max-width: 1023px) {
+  .app-shell { display: block; }
+  .mobile-nav { display: flex; }
+}

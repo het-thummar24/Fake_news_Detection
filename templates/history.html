@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Case History | SentinelAI{% endblock %}
+{% block body %}
+<div class="app-shell">
+  {% include "partials/sidebar.html" %}
+  {% include "partials/mobile_nav.html" %}
+  <main class="flex-1 p-4 md:p-8">
+    <h1 class="text-3xl font-black">Case History</h1>
+    <section class="mt-6 glass-panel p-5">
+      <div class="overflow-x-auto">
+        <table class="data-table">
+          <thead><tr><th>News</th><th>Label</th><th>Confidence</th><th>Reason</th><th>Created</th></tr></thead>
+          <tbody>
+          {% for item in predictions %}
+            <tr>
+              <td class="max-w-sm">{{ item.title or item.text[:90] }}</td>
+              <td><span class="badge">{{ item.label }}</span></td>
+              <td>{{ item.confidence }}%</td>
+              <td>{{ item.explanation }}</td>
+              <td>{{ item.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="5" class="text-slate-400">No scans yet.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+{% endblock %}

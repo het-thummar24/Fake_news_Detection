@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | SentinelAI{% endblock %}
+{% block body %}
+<div class="app-shell">
+  {% include "partials/sidebar.html" %}
+  {% include "partials/mobile_nav.html" %}
+  <main class="min-w-0 flex-1 p-4 md:p-8">
+    <header class="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-center">
+      <div>
+        <p class="text-sm font-semibold text-neon">Review workspace</p>
+        <h1 class="text-3xl font-black md:text-4xl">News Claim Desk</h1>
+      </div>
+      <button id="themeToggle" class="ghost-btn" type="button">Theme</button>
+    </header>
+
+    <section class="grid gap-4 md:grid-cols-4">
+      <div class="metric-card"><span>Total scans</span><strong>{{ total }}</strong></div>
+      <div class="metric-card"><span>Real</span><strong>{{ real }}</strong></div>
+      <div class="metric-card"><span>Flagged</span><strong>{{ fake }}</strong></div>
+      <div class="metric-card"><span>Avg confidence</span><strong>{{ average_confidence }}%</strong></div>
+    </section>
+
+    <section class="mt-6 grid gap-6 xl:grid-cols-[1.1fr_.9fr]">
+      <div class="glass-panel p-5">
+        <h2 class="text-xl font-bold">Check a Claim</h2>
+        <form id="predictionForm" class="mt-5 space-y-4">
+          <input class="form-input" name="title" placeholder="Headline or title">
+          <textarea class="form-input min-h-44" name="text" placeholder="Paste an article paragraph or a claim, for example: who won yesterday's IPL match?" required></textarea>
+          <input class="form-input file:text-neon" name="image" type="file" accept="image/png,image/jpeg,image/webp">
+          <button class="primary-btn w-full" type="submit">Check Claim</button>
+        </form>
+      </div>
+
+      <div class="glass-panel p-5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-bold">Assessment</h2>
+          <span id="scanState" class="rounded-full border border-white/10 px-3 py-1 text-xs text-slate-400">Idle</span>
+        </div>
+        <div id="resultPanel" class="mt-5 rounded-lg border border-white/10 bg-slate-950/55 p-5">
+          <p class="text-slate-400">Submit text and an optional image to review the claim against local model signals and recent source evidence.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-6 grid gap-6 xl:grid-cols-2">
+      <div class="glass-panel p-5"><canvas id="labelChart" height="180"></canvas></div>
+      <div class="glass-panel p-5"><canvas id="qualityChart" height="180"></canvas></div>
+    </section>
+
+    <section class="mt-6 glass-panel p-5">
+      <div class="mb-4 flex items-center justify-between">
+        <h2 class="text-xl font-bold">Recent Scans</h2>
+        <a class="text-sm text-neon" href="{{ url_for('main.history') }}">View all</a>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="data-table">
+          <thead><tr><th>Title</th><th>Label</th><th>Confidence</th><th>Time</th></tr></thead>
+          <tbody>
+          {% for item in recent %}
+            <tr><td>{{ item.title or item.text[:70] }}</td><td><span class="badge">{{ item.label }}</span></td><td>{{ item.confidence }}%</td><td>{{ item.created_at.strftime('%Y-%m-%d %H:%M') }}</td></tr>
+          {% else %}
+            <tr><td colspan="4" class="text-slate-400">No predictions yet.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+{% endblock %}

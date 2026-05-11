@@ -1,0 +1,13 @@
+<nav class="mobile-nav lg:hidden">
+  <a class="flex items-center gap-2 font-bold" href="{{ url_for('main.dashboard') }}">
+    <span class="grid h-9 w-9 place-items-center rounded-lg border border-neon/40 bg-neon/15 text-neon">S</span>
+    SentinelAI
+  </a>
+  <div class="flex items-center gap-2 text-sm">
+    <a href="{{ url_for('main.dashboard') }}">Review</a>
+    <a href="{{ url_for('main.history') }}">History</a>
+    {% if current_user.is_authenticated and current_user.is_admin %}
+      <a href="{{ url_for('admin.panel') }}">Admin</a>
+    {% endif %}
+  </div>
+</nav>

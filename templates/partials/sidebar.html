@@ -1,0 +1,18 @@
+<aside class="sticky top-0 hidden h-screen w-72 shrink-0 border-r border-white/10 bg-slate-950/60 p-5 backdrop-blur-xl lg:block">
+  <a class="mb-8 flex items-center gap-3" href="{{ url_for('main.dashboard') }}">
+    <span class="grid h-10 w-10 place-items-center rounded-lg border border-neon/40 bg-neon/15 text-neon">S</span>
+    <span class="text-xl font-bold">SentinelAI</span>
+  </a>
+  <nav class="space-y-2">
+    <a class="nav-link" href="{{ url_for('main.dashboard') }}">Review Desk</a>
+    <a class="nav-link" href="{{ url_for('main.history') }}">Case History</a>
+    {% if current_user.is_authenticated and current_user.is_admin %}
+      <a class="nav-link" href="{{ url_for('admin.panel') }}">Admin</a>
+    {% endif %}
+    <a class="nav-link" href="{{ url_for('auth.logout') }}">Logout</a>
+  </nav>
+  <div class="mt-10 rounded-lg border border-neon/20 bg-neon/10 p-4">
+    <p class="text-sm font-semibold text-neon">Review tip</p>
+    <p class="mt-2 text-sm text-slate-300">Short claims work best when they include names, teams, dates, or locations.</p>
+  </div>
+</aside>

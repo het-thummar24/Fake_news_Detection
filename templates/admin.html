@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Admin | SentinelAI{% endblock %}
+{% block body %}
+<div class="app-shell">
+  {% include "partials/sidebar.html" %}
+  {% include "partials/mobile_nav.html" %}
+  <main class="flex-1 p-4 md:p-8">
+    <p class="text-sm font-semibold text-neon">Admin</p>
+    <h1 class="text-3xl font-black">Model & Source Settings</h1>
+    <section class="mt-6 grid gap-4 md:grid-cols-4">
+      <div class="metric-card"><span>Users</span><strong>{{ users }}</strong></div>
+      <div class="metric-card"><span>Scans</span><strong>{{ metrics.total }}</strong></div>
+      <div class="metric-card"><span>Validation accuracy</span><strong>{{ metrics.quality.accuracy ~ '%' if metrics.quality.accuracy is not none else 'N/A' }}</strong></div>
+      <div class="metric-card"><span>Validation F1</span><strong>{{ metrics.quality.f1 ~ '%' if metrics.quality.f1 is not none else 'N/A' }}</strong></div>
+    </section>
+    <p class="mt-4 text-sm text-slate-400">{{ metrics.quality_source }}</p>
+    <section class="mt-6 grid gap-6 xl:grid-cols-2">
+      <div class="glass-panel p-5"><canvas id="adminMatrix" height="210"></canvas></div>
+      <div class="glass-panel p-5"><canvas id="adminQuality" height="210"></canvas></div>
+    </section>
+  </main>
+</div>
+<script>
+  window.adminMetrics = {{ metrics|tojson }};
+</script>
+{% endblock %}

@@ -1,0 +1,17 @@
+Flask==3.0.3
+Flask-Caching==2.3.0
+Flask-Login==0.6.3
+Flask-SQLAlchemy==3.1.1
+Werkzeug==3.0.4
+Pillow==10.4.0
+numpy==1.26.4
+pandas==2.2.2
+scikit-learn==1.5.1
+joblib==1.4.2
+gunicorn==22.0.0
+torch==2.4.0
+torchvision==0.19.0
+transformers==4.44.2
+datasets==2.21.0
+lime==0.2.0.1
+shap==0.46.0
